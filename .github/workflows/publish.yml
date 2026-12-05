@@ -11,6 +11,8 @@ on:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
 concurrency:
   group: apt-publish
@@ -135,6 +137,18 @@ jobs:
           fi
           git commit -m "Publish Indi Engine CLI v$VERSION"
           git push origin main
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload APT repository artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: apt-public
+
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
 
       - name: Clean up signing credentials
         if: always()
