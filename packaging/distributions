@@ -1,0 +1,9 @@
+Origin: Indi Engine
+Label: Indi
+Codename: stable
+Suite: stable
+Architectures: amd64 arm64
+Components: main
+Description: Indi Engine APT Repository
+SignWith: @FINGERPRINT@
+Contents:

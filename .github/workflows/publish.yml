@@ -1,0 +1,149 @@
+name: Publish APT package
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apt-publish
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GH_TOKEN_CLIAPT_RW }}
+
+      - name: Create next version tag
+        env:
+          TAG_TOKEN: ${{ secrets.GH_TOKEN_CLIAPT_RW }}
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+
+          latest_tag=$(git tag --list 'v*' | sort -V | tail -n 1)
+          if [[ -z "$latest_tag" ]]; then
+            latest_version=0.0.0
+          else
+            latest_version=${latest_tag#v}
+          fi
+
+          if [[ ! "$latest_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Invalid existing version tag: v$latest_version" >&2
+            exit 1
+          fi
+
+          IFS=. read -r major minor patch <<< "$latest_version"
+          next_tag="v$major.$minor.$((patch + 1))"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${TAG_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git tag -a "$next_tag" -m "Release $next_tag"
+          git push origin "$next_tag"
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Phoenix source
+        uses: actions/checkout@v4
+
+      - name: Extract version
+        id: version
+        shell: bash
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Invalid version: $VERSION"
+            exit 1
+          fi
+
+          echo "value=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Install packaging tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y reprepro gnupg dpkg-dev rsync shc build-essential
+
+      - name: Build Debian package
+        run: |
+          bash packaging/build.sh "${{ steps.version.outputs.value }}"
+
+      - name: Import GPG signing key
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
+          GPG_PASSPHRASE: ${{ secrets.APT_GPG_PASSPHRASE }}
+          GPG_FINGERPRINT: ${{ vars.APT_GPG_FINGERPRINT }}
+        run: |
+          install -d -m 700 ~/.gnupg
+          echo "allow-loopback-pinentry" > ~/.gnupg/gpg-agent.conf
+          gpgconf --kill gpg-agent
+          printf '%s\n' "$GPG_PRIVATE_KEY" | gpg --batch --import
+          # Unlock and cache the signing key
+          printf 'signing-test\n' | gpg --batch --yes --pinentry-mode loopback \
+              --passphrase-fd 3 --local-user "$GPG_FINGERPRINT" \
+              --detach-sign --output /dev/null 3<<< "$GPG_PASSPHRASE"
+
+      - name: Generate signed APT repository
+        env:
+          GPG_FINGERPRINT: ${{ vars.APT_GPG_FINGERPRINT }}
+        run: |
+          mkdir -p apt-work/conf
+          sed "s/@FINGERPRINT@/$GPG_FINGERPRINT/g" packaging/distributions > apt-work/conf/distributions
+          for PACKAGE in build/*.deb; do
+            reprepro -b apt-work includedeb stable "$PACKAGE"
+          done
+          reprepro -b apt-work list stable
+          gpg --export "$GPG_FINGERPRINT" > apt-work/keyring.gpg
+          gpgv --keyring "$PWD/apt-work/keyring.gpg" apt-work/dists/stable/InRelease
+
+      - name: Checkout public APT repository
+        uses: actions/checkout@v4
+        with:
+          repository: indi-engine/cli-apt
+          token: ${{ secrets.GH_TOKEN_CLIAPT_RW }}
+          ref: main
+          path: apt-public
+
+      - name: Replace repository contents
+        run: |
+          rsync -a --delete apt-work/dists/ apt-public/dists/
+          rsync -a --delete apt-work/pool/ apt-public/pool/
+          cp apt-work/keyring.gpg apt-public/keyring.gpg
+          touch apt-public/.nojekyll
+
+      - name: Publish APT repository
+        working-directory: apt-public
+        env:
+          VERSION: ${{ steps.version.outputs.value }}
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dists pool keyring.gpg .nojekyll
+          if git diff --cached --quiet; then
+            echo "No changes to publish"
+            exit 0
+          fi
+          git commit -m "Publish Indi Engine CLI v$VERSION"
+          git push origin main
+
+      - name: Clean up signing credentials
+        if: always()
+        run: |
+          gpgconf --kill gpg-agent
+          rm -rf ~/.gnupg

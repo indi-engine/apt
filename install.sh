@@ -13,7 +13,7 @@ URL="https://apt.indi-engine.ai"
 KEYRING="/etc/apt/keyrings/indi.gpg"
 SOURCES="/etc/apt/sources.list.d/indi.list"
 
-echo "Installing Indi Phoenix..."
+echo "Installing Indi Engine CLI..."
 
 # Install prerequisites
 apt-get update
@@ -27,11 +27,11 @@ chmod 644 "$KEYRING"
 # Register the APT repository
 echo "deb [signed-by=$KEYRING] $URL stable main" > "$SOURCES"
 
-# Install Indi Phoenix
+# Install Indi Engine CLI
 apt-get update
 apt-get install -y indi
 
 # Print result
 echo
-echo "Indi Phonix installed successfully."
+echo "Indi Engine CLI installed successfully."
 indi --version
