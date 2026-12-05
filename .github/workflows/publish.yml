@@ -103,6 +103,7 @@ jobs:
       - name: Generate signed APT repository
         env:
           GPG_FINGERPRINT: ${{ vars.APT_GPG_FINGERPRINT }}
+          GPG_PASSPHRASE: ${{ secrets.APT_GPG_PASSPHRASE }}
         run: |
           mkdir -p apt-work/conf
           sed "s/@FINGERPRINT@/$GPG_FINGERPRINT/g" packaging/distributions > apt-work/conf/distributions
@@ -110,6 +111,29 @@ jobs:
             reprepro -b apt-work includedeb stable "$PACKAGE"
           done
           reprepro -b apt-work list stable
+
+          # Publish immutable, hash-addressed indexes so APT cannot combine
+          # metadata from different GitHub Pages deployments.
+          for ARCH in amd64 arm64; do
+            INDEX_DIR="apt-work/dists/stable/main/binary-$ARCH"
+            for INDEX in Packages Packages.gz; do
+              HASH=$(sha256sum "$INDEX_DIR/$INDEX" | awk '{print $1}')
+              mkdir -p "$INDEX_DIR/by-hash/SHA256"
+              cp "$INDEX_DIR/$INDEX" "$INDEX_DIR/by-hash/SHA256/$HASH"
+            done
+          done
+
+          RELEASE="apt-work/dists/stable/Release"
+          sed -i '/^Architectures:/a Acquire-By-Hash: yes' "$RELEASE"
+          rm -f apt-work/dists/stable/InRelease apt-work/dists/stable/Release.gpg
+          gpg --batch --yes --pinentry-mode loopback --passphrase-fd 3 \
+            --local-user "$GPG_FINGERPRINT" --clearsign \
+            --output apt-work/dists/stable/InRelease "$RELEASE" \
+            3<<< "$GPG_PASSPHRASE"
+          gpg --batch --yes --pinentry-mode loopback --passphrase-fd 3 \
+            --local-user "$GPG_FINGERPRINT" --detach-sign \
+            --output apt-work/dists/stable/Release.gpg "$RELEASE" \
+            3<<< "$GPG_PASSPHRASE"
           gpgv --keyring "$PWD/keyring.gpg" apt-work/dists/stable/InRelease
 
       - name: Checkout public APT repository
