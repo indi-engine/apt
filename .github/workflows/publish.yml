@@ -2,60 +2,18 @@ name: Publish APT package
 
 on:
   push:
-    branches:
-      - main
     tags:
       - 'v*'
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: apt-publish
   cancel-in-progress: false
 
 jobs:
-  tag:
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout repository history
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          token: ${{ secrets.GH_TOKEN_CLIAPT_RW }}
-
-      - name: Create next version tag
-        env:
-          TAG_TOKEN: ${{ secrets.GH_TOKEN_CLIAPT_RW }}
-        shell: bash
-        run: |
-          set -Eeuo pipefail
-
-          latest_tag=$(git tag --list 'v*' | sort -V | tail -n 1)
-          if [[ -z "$latest_tag" ]]; then
-            latest_version=0.0.0
-          else
-            latest_version=${latest_tag#v}
-          fi
-
-          if [[ ! "$latest_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "Invalid existing version tag: v$latest_version" >&2
-            exit 1
-          fi
-
-          IFS=. read -r major minor patch <<< "$latest_version"
-          next_tag="v$major.$minor.$((patch + 1))"
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git remote set-url origin "https://x-access-token:${TAG_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git tag -a "$next_tag" -m "Release $next_tag"
-          git push origin "$next_tag"
-
   publish:
-    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
 
     steps:
