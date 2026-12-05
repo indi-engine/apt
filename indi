@@ -1,4 +1,20 @@
 #!/bin/bash
 
-echo "Indi Engine CLI package v@VERSION@"
-echo "test16"
+# Shortcuts
+repo="indi-engine/cli-bin"
+lib="/usr/libexec/indi"
+
+# If no lib binary downloaded - download
+if [[ ! -f "$lib" ]]; then
+  gh release download latest --repo $repo --clobber -O "$lib"
+fi
+
+# If still not downloaded - exit
+if [[ ! -f "$lib" ]]; then
+  exit 0
+else
+  chmod +x "$lib"
+fi
+
+# Do exec
+$lib $@
