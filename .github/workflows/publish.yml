@@ -57,6 +57,10 @@ jobs:
           git remote set-url origin "https://x-access-token:${TAG_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git tag -a "$next_tag" -m "Release $next_tag"
           git push origin "$next_tag"
+          if [[ -n "$latest_tag" ]]; then
+            git push origin --delete "$latest_tag"
+            git tag -d "$latest_tag"
+          fi
           echo "value=$next_version" >> "$GITHUB_OUTPUT"
 
   publish:
