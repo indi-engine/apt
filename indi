@@ -1,4 +1,4 @@
 #!/bin/bash
 
 echo "Indi Engine CLI package v@VERSION@"
-echo "test12"
+echo "test13"
