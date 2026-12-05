@@ -1,16 +1,16 @@
 Package: indi
-Version: 0.0.1
+Version: 0.0.2
 Architecture: all
 Maintainer: Indi Engine
 Depends: bash
 Homepage: https://indi-engine.ai
 Priority: optional
 Section: admin
-Filename: pool/main/i/indi/indi_0.0.1_all.deb
+Filename: pool/main/i/indi/indi_0.0.2_all.deb
 Size: 626
-SHA256: f42dfae50cfec1c64361123c7f664f57d3b9da973696752878708e3770b5d356
-SHA1: d354a461c344973b72cfc3fedc3c2538c526cf65
-MD5sum: 49fdd4ff728e0cce47f7d99574893858
+SHA256: 6d276a03dafe76a2513570da22e6175563dcf2865a30a4465c5f95b82716b820
+SHA1: 6da73429b4f641a646736bed71aa60afffd7b16d
+MD5sum: 781822926645f4973d5d88b7299ad82c
 Description: Indi Phoenix CLI
  Infrastructure management, backup and recovery.
 
