@@ -145,20 +145,28 @@ jobs:
           cp CNAME apt-site/
           touch apt-site/.nojekyll
 
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-
       - name: Upload APT repository artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: apt-site
-
-      - name: Deploy GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
 
       - name: Clean up signing credentials
         if: always()
         run: |
           gpgconf --kill gpg-agent
           rm -rf ~/.gnupg
+
+  deploy-pages:
+    needs: publish
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
