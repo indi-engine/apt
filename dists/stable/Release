@@ -2,38 +2,39 @@ Origin: Indi Engine
 Label: Indi
 Suite: stable
 Codename: stable
-Date: Sat, 05 Dec 2026 20:58:53 UTC
+Date: Sat, 05 Dec 2026 21:13:14 UTC
 Architectures: amd64 arm64
+Acquire-By-Hash: yes
 Components: main
 Description: Indi Engine APT Repository
 MD5Sum:
- 3cd7d6f7b07f708556ab3ade65621a25 446 main/binary-amd64/Packages
- 3cad72496467e25325799b3edebb24c8 341 main/binary-amd64/Packages.gz
+ 543ee04773765b529d2fc5a36bf962c2 446 main/binary-amd64/Packages
+ 4c64d9f11b6c6e787eb3dd4d06bd5fe9 342 main/binary-amd64/Packages.gz
  3cff14fd901fd71bdc2c545f5bb707a1 124 main/binary-amd64/Release
- 3cd7d6f7b07f708556ab3ade65621a25 446 main/binary-arm64/Packages
- 3cad72496467e25325799b3edebb24c8 341 main/binary-arm64/Packages.gz
+ 543ee04773765b529d2fc5a36bf962c2 446 main/binary-arm64/Packages
+ 4c64d9f11b6c6e787eb3dd4d06bd5fe9 342 main/binary-arm64/Packages.gz
  21eaf88b13f77358668d41149fde375f 124 main/binary-arm64/Release
  0837cb2459393937fca242b29a3cc79b 28 main/Contents-amd64
  696221dc687a080699de52162d6ea194 41 main/Contents-amd64.gz
  0837cb2459393937fca242b29a3cc79b 28 main/Contents-arm64
  696221dc687a080699de52162d6ea194 41 main/Contents-arm64.gz
 SHA1:
- 78c7cb812bc8a91156a511a7679734c81adc8c45 446 main/binary-amd64/Packages
- 4feb1a182438db86d685c0da26cfe6cc92756212 341 main/binary-amd64/Packages.gz
+ 5c5f9b1e898587529c5791a33a28e2303ace81d0 446 main/binary-amd64/Packages
+ 6a93f18d8ccdf9b4ccae59f86f3917e352eee286 342 main/binary-amd64/Packages.gz
  6b62f8d400f6bd45f70c54e71dcc3c3d0799880a 124 main/binary-amd64/Release
- 78c7cb812bc8a91156a511a7679734c81adc8c45 446 main/binary-arm64/Packages
- 4feb1a182438db86d685c0da26cfe6cc92756212 341 main/binary-arm64/Packages.gz
+ 5c5f9b1e898587529c5791a33a28e2303ace81d0 446 main/binary-arm64/Packages
+ 6a93f18d8ccdf9b4ccae59f86f3917e352eee286 342 main/binary-arm64/Packages.gz
  b9a139ddcd07354daf4abaef49647843b649670c 124 main/binary-arm64/Release
  5fea4266fddce082ea6c7b51a263cee1aa3f9ce8 28 main/Contents-amd64
  9ffd9f3d20e205d042c6e49336fdbfee5fae196d 41 main/Contents-amd64.gz
  5fea4266fddce082ea6c7b51a263cee1aa3f9ce8 28 main/Contents-arm64
  9ffd9f3d20e205d042c6e49336fdbfee5fae196d 41 main/Contents-arm64.gz
 SHA256:
- 692d6d5ff9bbbd803fd438d7fd4dbfa563021f989194d61148894d2a4dfe7472 446 main/binary-amd64/Packages
- 78b99792803f8cd1a26e96206bf26f61ab19fb2b9dc3b37ae6c8957e1c7298f7 341 main/binary-amd64/Packages.gz
+ df83cd6087ea51ee9a91e8d76a251f3d78824a15e3d84dac43e49597c0c46164 446 main/binary-amd64/Packages
+ 6d747c65a5f1f3aa217542265e91871dc7fafa0ca18e4aad2a907c37fce77f31 342 main/binary-amd64/Packages.gz
  a41e966d47e6e09f0f0b062f282d4823baab476d19b63193f54d93c618b42933 124 main/binary-amd64/Release
- 692d6d5ff9bbbd803fd438d7fd4dbfa563021f989194d61148894d2a4dfe7472 446 main/binary-arm64/Packages
- 78b99792803f8cd1a26e96206bf26f61ab19fb2b9dc3b37ae6c8957e1c7298f7 341 main/binary-arm64/Packages.gz
+ df83cd6087ea51ee9a91e8d76a251f3d78824a15e3d84dac43e49597c0c46164 446 main/binary-arm64/Packages
+ 6d747c65a5f1f3aa217542265e91871dc7fafa0ca18e4aad2a907c37fce77f31 342 main/binary-arm64/Packages.gz
  e2112a6dbbdc1a3992792ec7276531b1974bbbbc9b189bfc5a074287cd772bd4 124 main/binary-arm64/Release
  8836eb318bac4a76f3bebc1a121098225286a03fe712132a9610ecb55bd8a58f 28 main/Contents-amd64
  0c6cfa3e71b7e559de4732b727b299c65e31c18dd84bd375ad6d482e9091e787 41 main/Contents-amd64.gz

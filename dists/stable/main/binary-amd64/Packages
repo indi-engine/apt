@@ -1,16 +1,16 @@
 Package: indi
-Version: 0.0.21
+Version: 0.0.22
 Architecture: all
 Maintainer: Indi Engine <pavel@indi-engine.ai>
 Depends: bash
 Homepage: https://indi-engine.ai
 Priority: optional
 Section: admin
-Filename: pool/main/i/indi/indi_0.0.21_all.deb
-Size: 4926
-SHA256: b095fa3e1badb906efda8e1b20bea13b48e820ebe0c701e77d62b1c278d288d5
-SHA1: 7fd91295e1c389d6bbf527923419d70f0d5c500e
-MD5sum: ebf62bf837ccbb0c6e76bdc87b3cac0e
+Filename: pool/main/i/indi/indi_0.0.22_all.deb
+Size: 4958
+SHA256: fe947f1ad101c1c367cd11bb487bd2ee9e074511ff012a9dd7006e7232be74b5
+SHA1: 3d0c3443f9e631e715ae1ca5d2fc68a91016dbf7
+MD5sum: 3e83edb7dd8fdc1f75c90e67885ee419
 Description: Indi Phoenix CLI
  Backup and restore
 
