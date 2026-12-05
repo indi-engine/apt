@@ -83,11 +83,15 @@ jobs:
       - name: Install packaging tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y reprepro gnupg dpkg-dev rsync shc build-essential
+          sudo apt-get install -y reprepro gnupg dpkg-dev rsync
 
       - name: Build Debian package
         run: |
-          bash packaging/build.sh "${{ steps.version.outputs.value }}"
+          mkdir -p build
+          docker build \
+            --build-arg VERSION="${{ steps.version.outputs.value }}" \
+            --file packaging/Dockerfile \
+            --output type=local,dest=build .
 
       - name: Import GPG signing key
         env:
