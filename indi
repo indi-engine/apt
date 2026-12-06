@@ -17,6 +17,8 @@ else
   chmod +x "$lib"
 fi
 
+[[ $- == *i* ]] && echo "interactive launcher" || echo "non-interactive launcher"
+
 # Replace this launcher so the downloaded binary inherits the terminal
 # and receives arguments exactly as they were passed to indi
 exec "$lib" "$@"
