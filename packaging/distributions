@@ -4,6 +4,6 @@ Codename: stable
 Suite: stable
 Architectures: amd64 arm64
 Components: main
-Description: Indi Engine APT Repository
+Description: Indi Engine CLI APT Repository
 SignWith: @FINGERPRINT@
 Contents:

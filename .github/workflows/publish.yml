@@ -149,6 +149,7 @@ jobs:
           mkdir -p apt-site
           cp -a apt-work/dists apt-site/
           cp -a apt-work/pool apt-site/
+          cp install.sh apt-site/
           cp keyring.gpg apt-site/
           cp CNAME apt-site/
           touch apt-site/.nojekyll
