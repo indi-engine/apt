@@ -6,7 +6,8 @@ lib="/usr/libexec/indi"
 
 # If no lib binary downloaded - download
 if [[ ! -f "$lib" ]]; then
-  gh release download latest --repo $repo --clobber -O "$lib"
+  install -d -m 0755 "$(dirname "$lib")"
+  gh release download latest --repo "$repo" --clobber -O "$lib"
 fi
 
 # If still not downloaded - exit
@@ -16,5 +17,6 @@ else
   chmod +x "$lib"
 fi
 
-# Do exec
-$lib $@
+# Replace this launcher so the downloaded binary inherits the terminal
+# and receives arguments exactly as they were passed to indi
+exec "$lib" "$@"
